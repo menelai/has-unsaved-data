@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [24.x]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install Chrome for Karma
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Point Karma at Chrome
+        run: echo "CHROME_BIN=${{ steps.setup-chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - run: npm run test:ci
+
+      - run: npm run test:app
+
+      - run: npm run has-unsaved-data:prod
+
+      - run: npm run pack
+
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./dist/has-unsaved-data/package.json').version")
+          echo "Publishing @kovalenko/has-unsaved-data@$VERSION"
+
+          if npm view "@kovalenko/has-unsaved-data@$VERSION" version > /dev/null 2>&1; then
+            echo "Version $VERSION is already published — skipping."
+            exit 0
+          fi
+
+          npm publish ./dist/has-unsaved-data --access public --provenance
