@@ -1,0 +1,41 @@
+<section class="hero hero--compact">
+  <p class="eyebrow">Demo</p>
+  <h1>Edit the project</h1>
+  <p class="lead">
+    Change the form, then try to leave. The guard asks for confirmation; reloading or closing the
+    tab triggers <code>beforeunload</code>.
+  </p>
+</section>
+
+<form class="card form" [formRoot]="editorForm">
+  <label class="field">
+    <span class="field__label">Project name</span>
+    <input class="input" type="text" [formField]="editorForm.name" placeholder="Apollo" />
+    @if (editorForm.name().touched() && editorForm.name().errors().length) {
+      <span class="field__error">{{ editorForm.name().errors()[0].message }}</span>
+    }
+  </label>
+
+  <label class="field">
+    <span class="field__label">Description</span>
+    <textarea
+      class="input input--textarea"
+      rows="4"
+      [formField]="editorForm.description"
+      placeholder="What is this project about?"
+    ></textarea>
+  </label>
+
+  <div class="actions actions--split">
+    <div class="actions">
+      <button class="button button--primary" type="button" (click)="save()">Save</button>
+      <a class="button" routerLink="/">Leave</a>
+    </div>
+
+    @if (dirty()) {
+      <span class="badge badge--warning">Unsaved changes</span>
+    } @else if (saved()) {
+      <span class="badge badge--success">Saved</span>
+    }
+  </div>
+</form>

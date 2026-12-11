@@ -1,0 +1,32 @@
+{
+  "name": "@kovalenko/has-unsaved-data",
+  "version": "6.0.0",
+  "description": "Angular guard, decorator and beforeunload protection against losing unsaved data",
+  "peerDependencies": {
+    "@angular/core": ">=22",
+    "@angular/router": ">=22",
+    "rxjs": ">=7.8.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/menelai/has-unsaved-data.git"
+  },
+  "keywords": [
+    "angular",
+    "guard",
+    "can-deactivate",
+    "unsaved",
+    "beforeunload",
+    "dirty",
+    "signal"
+  ],
+  "author": "Kovalenko",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/menelai/has-unsaved-data/issues"
+  }
+}

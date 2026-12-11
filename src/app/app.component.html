@@ -1,0 +1,28 @@
+<header class="header">
+  <a class="brand" routerLink="/">
+    <span class="brand__mark" aria-hidden="true">●</span>
+    @kovalenko/has-unsaved-data
+  </a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a
+      routerLink="/"
+      routerLinkActive="nav__link--active"
+      [routerLinkActiveOptions]="{exact: true}"
+      class="nav__link"
+    >
+      Home
+    </a>
+    <a routerLink="/editor" routerLinkActive="nav__link--active" class="nav__link">
+      Editor
+    </a>
+  </nav>
+</header>
+
+<main class="main">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  Angular guard + decorator + beforeunload protection. Try the editor and navigate away.
+</footer>
